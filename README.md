@@ -1,32 +1,28 @@
 # Callaghan Brothers Circus Database Design
 
-A relational database design project for managing circus venues, bookings, shows, acts, and performers.
+A relational database design project for circus venues, bookings, shows, acts, performers, and midway attractions.
 
-## Project Overview
+## Project overview
 
-This project models the data relationships needed to organize circus performances and venue bookings. The design is documented in an entity-relationship diagram (ERD) and uses primary keys, foreign keys, and a junction table to represent relationships between records.
+This project translates a case study into a relational model covering venue bookings, shows within bookings, acts within shows, performers assigned to acts, and attraction income over time.
 
-## Database Entities
+## Project files
 
-- **Venue** – stores venue information.
-- **Booking** – represents a booking associated with a venue.
-- **Show** – represents a show associated with a booking.
-- **Act** – stores circus acts.
-- **Show_Act** – junction table connecting shows and acts.
-- **Performer** – stores performer information.
+- [Entity-relationship diagram](ERD.md) – Mermaid ERD showing entities, keys, and relationships.
 
-## Database Design Concepts
+## Main entities
 
-- Entity-relationship modeling
-- Primary and foreign keys
-- One-to-many relationships
-- Many-to-many relationships implemented with a junction table
-- Relational database structure and normalization concepts
+Venue · Booking · Show · Act · Show_Act · Performer · Attraction · Income_Collection · Booking_Attraction
 
-## Project Files
+## Design highlights
 
-The ERD and supporting project materials will be added to this repository as they are organized.
+- One venue can have multiple bookings.
+- A booking includes one or more shows.
+- Shows and acts have a many-to-many relationship resolved through the composite-key `Show_Act` table.
+- An act can have multiple performers; each performer belongs to one act.
+- Daily attraction income is recorded by attraction and collection date.
+- `Booking_Attraction` associates attractions with bookings.
 
-## Tools & Concepts
+## Skills demonstrated
 
-Relational Database Design · ERD · Primary Keys · Foreign Keys · Junction Tables
+Relational database design · ER diagrams · Crow's-foot notation · Primary and foreign keys · Composite keys · Junction tables
